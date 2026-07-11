@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WebSocket Client</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <h1>WebSocket Device Dashboard</h1>
+    <p class="muted">
+      Device Name 輸入 <strong>Admin</strong> 會以 Observer 身分登入，其餘名稱為 Client。
+    </p>
+
+    <div class="card">
+      <div class="row">
+        <input id="deviceName" type="text" placeholder="Device Name (blank => anonymous)" />
+        <button onclick="connect()">Connect</button>
+        <button class="secondary" onclick="connectAsTest()">Connect as Test</button>
+        <button class="danger" onclick="stopConnection()">Stop Connection</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="status" id="status">Status: Disconnected</div>
+      <div id="roleInfo" class="muted">Role: Not logged in</div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <button id="startSensorButton" disabled>Start Acceleration</button>
+        <input id="messageInput" type="text" placeholder="Type a text message..." />
+        <button id="sendButton" class="secondary" onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+
+    <div class="card test-panel" id="testPanel">
+      <h3 style="margin-top: 0;">Test Feedback Controls</h3>
+      <div class="test-grid">
+        <label>
+          Threshold (|x|/|y|/|z|)
+          <input id="thresholdInput" type="number" step="0.01" min="0" value="1.2" />
+        </label>
+        <label>
+          Decimal Digits
+          <input id="digitsInput" type="number" min="0" max="6" step="1" value="2" />
+        </label>
+        <label>
+          Display Seconds
+          <input id="displaySecondsInput" type="number" min="0.1" step="0.1" value="1.5" />
+        </label>
+        <label>
+          Cooldown (ms)
+          <input id="cooldownMsInput" type="number" min="0" step="50" value="1000" />
+        </label>
+        <label>
+          Feedback Text
+          <input id="feedbackTextInput" type="text" value="TRIGGERED" />
+        </label>
+      </div>
+      <div class="test-values" id="testValues">
+        <div>x: <strong id="testX">-</strong></div>
+        <div>y: <strong id="testY">-</strong></div>
+        <div>z: <strong id="testZ">-</strong></div>
+        <div>timestamp: <strong id="testTimestamp">-</strong></div>
+      </div>
+    </div>
+
+    <div class="card" id="observerPanel" style="display: none;">
+      <h3 style="margin-top: 0;">Observer Panel</h3>
+      <button class="secondary" onclick="requestDeviceList()">Refresh Device List</button>
+      <ul id="deviceList" class="list"></ul>
+    </div>
+
+    <div class="card" id="messageCard">
+      <h3 style="margin-top: 0;">Messages</h3>
+      <div id="messages" class="messages"></div>
+    </div>
+  </div>
+
+  <div id="viewportFlash" class="viewport-flash"></div>
+  <div id="feedbackOverlay" class="feedback-overlay">
+    <div id="feedbackText" class="feedback-text">TRIGGERED</div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
